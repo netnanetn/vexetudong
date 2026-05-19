@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ đồ Nghiệp vụ Kiosk & Tracking Xe Tự động</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glow-blue {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        /* Animating car along SVG track */
+        @keyframes drive {
+            0% { offset-distance: 0%; }
+            100% { offset-distance: 100%; }
+        }
+        .sim-car {
+            offset-path: path('M 50,150 C 50,50 350,50 350,150 C 350,250 50,250 50,150 Z');
+            offset-rotate: auto;
+            animation: drive 6s linear infinite;
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-xl shadow-lg shadow-blue-500/20">
+                    <i class="fa-solid fa-microchip text-xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+                        Hệ Thống Nghiệp Vụ Kiosk & Tracking Xe Tự Động
+                    </h1>
+                    <p class="text-xs text-slate-400">Giải pháp tự động hóa điểm danh, xếp hàng, điều phối loa TTS & định danh vòng chạy UHF RFID</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    Mô phỏng Active
+                </span>
+                <span class="text-xs text-slate-500 px-2 py-1 bg-slate-800 rounded border border-slate-700 font-mono">v2.0 (No-Mermaid)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- LEFT: Interactive Flow Pipeline (8 Cols) -->
+        <div class="lg:col-span-8 space-y-6">
+            
+            <!-- Flow Steps Pipeline Banner -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-sm font-semibold text-slate-300">
+                    <i class="fa-solid fa-route text-blue-500 mr-2"></i>Chọn bước để xem chi tiết nghiệp vụ hoặc nhấn nút chạy tự động:
+                </span>
+                <button onclick="startAutoSimulation()" id="btn-auto-sim" class="px-4 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-lg text-xs font-bold transition-all shadow-md shadow-emerald-950/40 flex items-center gap-1.5">
+                    <i class="fa-solid fa-play"></i> Chạy Thử Nghiệm Toàn Quy Trình
+                </button>
+            </div>
+
+            <!-- Step Grid (100% CSS/HTML, No compile errors) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="pipeline-container">
+                
+                <!-- Step 1 Card -->
+                <div onclick="setActiveStep(1)" id="step-node-1" class="group relative cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all hover:border-blue-500/50 hover:bg-slate-850">
+                    <div class="absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 transition-colors">1</div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-400 tracking-wider uppercase">KIOSK ĐĂNG KÝ</span>
+                            <h3 class="font-bold text-slate-100 text-sm mt-0.5">Bước 1: Xác Thực</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">Định danh VNeID bằng mã QR hoặc đọc thẻ chip CCCD để lấy thông tin cá nhân.</p>
+                        </div>
+                        <div class="p-2 bg-blue-500/10 text-blue-400 rounded-xl border border-blue-500/20 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-id-card-clip text-base"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-800/60 pt-2.5">
+                        <span id="step-status-1" class="text-[10px] text-slate-500 font-mono flex items-center gap-1">
+                            <i class="fa-solid fa-circle text-[6px]"></i> Sẵn sàng
+                        </span>
+                        <span class="text-[10px] text-blue-500 font-medium group-hover:translate-x-1 transition-transform">Chi tiết <i class="fa-solid fa-chevron-right ml-0.5"></i></span>
+                    </div>
+                </div>
+
+                <!-- Step 2 Card -->
+                <div onclick="setActiveStep(2)" id="step-node-2" class="group relative cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all hover:border-blue-500/50 hover:bg-slate-850">
+                    <div class="absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 transition-colors">2</div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-400 tracking-wider uppercase">KIOSK ĐỊNH CẤU HÌNH</span>
+                            <h3 class="font-bold text-slate-100 text-sm mt-0.5">Bước 2: Chọn Dịch Vụ</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">Khách hàng chọn loại xe số sàn/tự động và tùy chỉnh số lượng vòng chạy (3, 5, 10).</p>
+                        </div>
+                        <div class="p-2 bg-blue-500/10 text-blue-400 rounded-xl border border-blue-500/20 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-sliders text-base"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-800/60 pt-2.5">
+                        <span id="step-status-2" class="text-[10px] text-slate-500 font-mono flex items-center gap-1">
+                            <i class="fa-solid fa-circle text-[6px]"></i> Sẵn sàng
+                        </span>
+                        <span class="text-[10px] text-blue-500 font-medium group-hover:translate-x-1 transition-transform">Chi tiết <i class="fa-solid fa-chevron-right ml-0.5"></i></span>
+                    </div>
+                </div>
+
+                <!-- Step 3 Card -->
+                <div onclick="setActiveStep(3)" id="step-node-3" class="group relative cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all hover:border-blue-500/50 hover:bg-slate-850">
+                    <div class="absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 transition-colors">3</div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-400 tracking-wider uppercase">THANH TOÁN</span>
+                            <h3 class="font-bold text-slate-100 text-sm mt-0.5">Bước 3: In Vé QR</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">Thu phí tiền mặt tại quầy hoặc tạo QR dynamic banking. Máy in nhả vé cứng QR Code.</p>
+                        </div>
+                        <div class="p-2 bg-blue-500/10 text-blue-400 rounded-xl border border-blue-500/20 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-receipt text-base"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-800/60 pt-2.5">
+                        <span id="step-status-3" class="text-[10px] text-slate-500 font-mono flex items-center gap-1">
+                            <i class="fa-solid fa-circle text-[6px]"></i> Sẵn sàng
+                        </span>
+                        <span class="text-[10px] text-blue-500 font-medium group-hover:translate-x-1 transition-transform">Chi tiết <i class="fa-solid fa-chevron-right ml-0.5"></i></span>
+                    </div>
+                </div>
+
+                <!-- Step 4 Card -->
+                <div onclick="setActiveStep(4)" id="step-node-4" class="group relative cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all hover:border-indigo-500/50 hover:bg-slate-850">
+                    <div class="absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-500 transition-colors">4</div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-indigo-400 tracking-wider uppercase">ĐIỀU PHỐI</span>
+                            <h3 class="font-bold text-slate-100 text-sm mt-0.5">Bước 4: Xếp Hàng</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">Hệ thống cấp Số thứ tự và phân luồng hàng đợi thông minh: B1 (Tự động) & B2 (Số sàn).</p>
+                        </div>
+                        <div class="p-2 bg-indigo-500/10 text-indigo-400 rounded-xl border border-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-users-viewfinder text-base"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-800/60 pt-2.5">
+                        <span id="step-status-4" class="text-[10px] text-slate-500 font-mono flex items-center gap-1">
+                            <i class="fa-solid fa-circle text-[6px]"></i> Sẵn sàng
+                        </span>
+                        <span class="text-[10px] text-indigo-500 font-medium group-hover:translate-x-1 transition-transform">Chi tiết <i class="fa-solid fa-chevron-right ml-0.5"></i></span>
+                    </div>
+                </div>
+
+                <!-- Step 5 Card -->
+                <div onclick="setActiveStep(5)" id="step-node-5" class="group relative cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all hover:border-indigo-500/50 hover:bg-slate-850">
+                    <div class="absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-500 transition-colors">5</div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-indigo-400 tracking-wider uppercase">THÔNG BÁO</span>
+                            <h3 class="font-bold text-slate-100 text-sm mt-0.5">Bước 5: Gọi Lượt</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">Khi xe trên sân rảnh, hệ thống hiển thị bảng TV và tự động phát âm giọng nói gọi tên loa TTS.</p>
+                        </div>
+                        <div class="p-2 bg-indigo-500/10 text-indigo-400 rounded-xl border border-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-bullhorn text-base"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-800/60 pt-2.5">
+                        <span id="step-status-5" class="text-[10px] text-slate-500 font-mono flex items-center gap-1">
+                            <i class="fa-solid fa-circle text-[6px]"></i> Sẵn sàng
+                        </span>
+                        <span class="text-[10px] text-indigo-500 font-medium group-hover:translate-x-1 transition-transform">Chi tiết <i class="fa-solid fa-chevron-right ml-0.5"></i></span>
+                    </div>
+                </div>
+
+                <!-- Step 6 Card -->
+                <div onclick="setActiveStep(6)" id="step-node-6" class="group relative cursor-pointer bg-slate-900 border border-slate-800 rounded-2xl p-4 transition-all hover:border-emerald-500/50 hover:bg-slate-850">
+                    <div class="absolute -top-2.5 -left-2.5 w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-400 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-500 transition-colors">6</div>
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold text-emerald-400 tracking-wider uppercase">KIỂM SOÁT & UHF</span>
+                            <h3 class="font-bold text-slate-100 text-sm mt-0.5">Bước 6: Check-in & Tracking</h3>
+                            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">Quét QR cổng vào sân tập, đếm số vòng tự động bằng UHF RFID, chụp ảnh camera và ngắt xe an toàn.</p>
+                        </div>
+                        <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/20 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-gauge-high text-base"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between border-t border-slate-800/60 pt-2.5">
+                        <span id="step-status-6" class="text-[10px] text-slate-500 font-mono flex items-center gap-1">
+                            <i class="fa-solid fa-circle text-[6px]"></i> Sẵn sàng
+                        </span>
+                        <span class="text-[10px] text-emerald-500 font-medium group-hover:translate-x-1 transition-transform">Chi tiết <i class="fa-solid fa-chevron-right ml-0.5"></i></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Simulation Arena: SVG map displaying RFID Checkpoint & Auto Barie -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-emerald-400 text-lg"></i>
+                        <h2 class="font-bold text-slate-100 text-sm">Sa Bàn Thiết Bị & Sân Tập Xe (Mô phỏng IOT thời gian thực)</h2>
+                    </div>
+                    <div class="flex gap-2 text-xs">
+                        <span id="sim-speed-tag" class="text-slate-400 px-2 py-0.5 bg-slate-800 rounded border border-slate-700">Tốc độ xe: UHF 1x</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- SVG Map of the Track (Left) -->
+                    <div class="md:col-span-7 bg-slate-950 rounded-xl p-4 border border-slate-800/80 relative overflow-hidden flex justify-center items-center">
+                        <svg viewBox="0 0 400 300" class="w-full max-w-[340px] h-auto">
+                            <!-- Background Grid -->
+                            <defs>
+                                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#334155" stroke-width="0.5" opacity="0.15"/>
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#grid)" />
+
+                            <!-- Sân Tập / Đường Đua (Race Track Path) -->
+                            <path id="track-path" d="M 50,150 C 50,50 350,50 350,150 C 350,250 50,250 50,150 Z" 
+                                  fill="none" stroke="#334155" stroke-width="32" stroke-linecap="round" />
+                            <path d="M 50,150 C 50,50 350,50 350,150 C 350,250 50,250 50,150 Z" 
+                                  fill="none" stroke="#1e293b" stroke-width="28" stroke-linecap="round" />
+                            <path d="M 50,150 C 50,50 350,50 350,150 C 350,250 50,250 50,150 Z" 
+                                  fill="none" stroke="#3b82f6" stroke-dasharray="4,6" stroke-width="1" opacity="0.4" />
+
+                            <!-- Cổng Barrier Vào Sân (Start gate position) -->
+                            <line x1="50" y1="180" x2="80" y2="180" stroke="#f43f5e" stroke-width="4" id="barrier-line" class="transition-all duration-500 transform origin-left" />
+                            <circle cx="50" cy="180" r="4" fill="#f43f5e" />
+                            <text x="35" y="195" font-size="8" fill="#94a3b8" font-weight="bold">BARIER</text>
+
+                            <!-- Ăng-ten UHF RFID Checkpoint (Trạm Đọc Đếm Vòng) -->
+                            <rect x="180" y="30" width="40" height="10" rx="2" fill="#334155" id="uhf-reader-box" class="transition-colors duration-200" />
+                            <text x="187" y="42" font-size="8" fill="#e2e8f0" font-weight="bold">UHF</text>
+                            <!-- Chùm tia sóng UHF RFID -->
+                            <path id="uhf-beam" d="M 190,40 L 175,90 M 210,40 L 225,90" stroke="#10b981" stroke-width="1" stroke-dasharray="2,2" class="hidden animate-pulse" />
+
+                            <!-- Camera Chụp Hình Ảnh Đối Chiếu -->
+                            <circle cx="230" cy="35" r="4" fill="#475569" />
+                            <path d="M 228,35 L 225,48" stroke="#475569" stroke-width="1.5" />
+                            <polygon id="cam-flash" points="225,48 205,95 245,95" fill="rgba(253, 224, 71, 0.2)" class="hidden" />
+
+                            <!-- Xe di động (Animated Car Element) -->
+                            <g id="simulated-car" class="sim-car cursor-pointer">
+                                <rect x="-10" y="-6" width="20" height="12" rx="3" fill="#ef4444" id="car-body" class="transition-colors" />
+                                <!-- Kính chắn gió chứa thẻ UHF dán trong -->
+                                <rect x="0" y="-4" width="6" height="8" fill="#93c5fd" opacity="0.8" />
+                                <!-- Bánh xe -->
+                                <rect x="-8" y="-8" width="4" height="2" fill="#000" />
+                                <rect x="4" y="-8" width="4" height="2" fill="#000" />
+                                <rect x="-8" y="6" width="4" height="2" fill="#000" />
+                                <rect x="4" y="6" width="4" height="2" fill="#000" />
+                                <!-- Đèn pha -->
+                                <circle cx="10" cy="-3" r="1.5" fill="#fef08a" />
+                                <circle cx="10" cy="3" r="1.5" fill="#fef08a" />
+                                <!-- Nhãn số xe -->
+                                <text x="-4" y="3" font-size="7" fill="#fff" font-weight="black" id="car-text">05</text>
+                            </g>
+                        </svg>
+
+                        <!-- Live HUD Overlay -->
+                        <div class="absolute bottom-3 left-3 bg-slate-900/90 border border-slate-800 rounded-lg p-2 space-y-1 text-[10px] font-mono w-44">
+                            <div class="flex justify-between"><span class="text-slate-500">Vé Hiện Tại:</span><span id="hud-ticket" class="text-slate-300">-</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Số Xe:</span><span class="text-red-400 font-bold">Xe 05</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Cấu hình:</span><span id="hud-config" class="text-slate-300">-</span></div>
+                            <div class="flex justify-between border-t border-slate-800 pt-1 mt-1 font-bold">
+                                <span class="text-slate-400">SỐ VÒNG:</span>
+                                <span id="hud-laps" class="text-emerald-400">0 / 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Controls (Right) -->
+                    <div class="md:col-span-5 space-y-4">
+                        <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-3">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Bảng điều khiển thủ công</span>
+                            
+                            <!-- Interactive Actions for Testing -->
+                            <div class="space-y-2">
+                                <button onclick="simulateRegister('vneid')" class="w-full text-left p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-blue-500/40 rounded-lg text-xs flex items-center justify-between transition-colors">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-address-card text-blue-400"></i> Quét VNeID cá nhân</span>
+                                    <span class="text-[10px] bg-blue-500/10 text-blue-400 px-1.5 py-0.5 rounded font-mono">B1.A</span>
+                                </button>
+                                <button onclick="simulateRegister('cccd')" class="w-full text-left p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-blue-500/40 rounded-lg text-xs flex items-center justify-between transition-colors">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-credit-card text-blue-400"></i> Đọc Chip CCCD vật lý</span>
+                                    <span class="text-[10px] bg-blue-500/10 text-blue-400 px-1.5 py-0.5 rounded font-mono">B1.B</span>
+                                </button>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="changeCarType('auto')" id="ctrl-car-auto" class="p-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-center font-semibold transition-colors">
+                                        Xe tự động
+                                    </button>
+                                    <button onclick="changeCarType('manual')" id="ctrl-car-manual" class="p-2 bg-slate-900 border border-slate-800 rounded-lg text-xs text-center font-semibold transition-colors">
+                                        Xe số sàn
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1">
+                                    <button onclick="setLapsConfig(3)" id="ctrl-lap-3" class="py-1.5 bg-slate-900 border border-slate-800 rounded text-xs text-center font-mono">3 Vòng</button>
+                                    <button onclick="setLapsConfig(5)" id="ctrl-lap-5" class="py-1.5 bg-slate-900 border border-slate-800 rounded text-xs text-center font-mono">5 Vòng</button>
+                                    <button onclick="setLapsConfig(10)" id="ctrl-lap-10" class="py-1.5 bg-slate-900 border border-slate-800 rounded text-xs text-center font-mono">10 Vòng</button>
+                                </div>
+                                <button onclick="triggerPayment()" class="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-2 shadow-md shadow-blue-950/40">
+                                    <i class="fa-solid fa-qrcode"></i> Thanh toán VietQR & In Vé
+                                </button>
+                                <button onclick="triggerCheckIn()" class="w-full py-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-emerald-500/40 text-emerald-400 font-bold rounded-lg text-xs transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-barcode"></i> Quét Vé tại Barrier
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: Interactive Step Detail Panel & Log Console (4 Cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+            
+            <!-- Step Detail Panel (Dynamic Rendered) -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 flex-grow flex flex-col justify-between min-h-[380px]">
+                <div id="step-info-panel" class="space-y-4">
+                    <!-- Default initial display -->
+                    <div class="text-center py-12 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-slate-850 border border-slate-800 flex items-center justify-center mx-auto text-blue-500 text-2xl">
+                            <i class="fa-solid fa-info-circle animate-bounce"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-100 text-base">Xem Chi Tiết Nghiệp Vụ</h3>
+                            <p class="text-xs text-slate-400 max-w-xs mx-auto mt-1">Chọn bất kỳ một thẻ quy trình ở phía bên trái hoặc khởi chạy nút Mô phỏng để theo dõi hành vi hệ thống.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Console Logging (Visual Terminal) -->
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 flex flex-col h-64">
+                <div class="flex items-center justify-between pb-2.5 border-b border-slate-900 mb-2">
+                    <span class="text-emerald-400 text-xs font-bold font-mono flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        SYSTEM CORE LOG
+                    </span>
+                    <span id="current-time" class="text-slate-500 text-[10px] font-mono">10:00:00</span>
+                </div>
+                <!-- Log feed -->
+                <div id="terminal-feed" class="flex-grow overflow-y-auto font-mono text-[10px] space-y-1.5 text-slate-400 pr-1 select-text">
+                    <p class="text-slate-500">[System]: Đang khởi chạy Module Điều Phối Trung Tâm...</p>
+                    <p class="text-slate-500">[System]: Cổng COM kết nối đầu đọc RFID & máy in hóa đơn: OK.</p>
+                    <p class="text-emerald-500">[System]: Hệ thống Kiosk và Tracking sẵn sàng nhận tác vụ.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-500 border-t border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>© 2026 Hệ thống Điều Hành Sân Tập Tự Động Toàn Diện.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-slate-300 transition-colors">Tài liệu API</a>
+                <span class="text-slate-700">|</span>
+                <a href="#" class="hover:text-slate-300 transition-colors">Tích hợp phần cứng IOT</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- System Logic (Standard Native Javascript) -->
+    <script>
+        // System Time Clock
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('current-time').innerText = now.toTimeString().split(' ')[0];
+        }, 1000);
+
+        // Core business state
+        const state = {
+            currentStep: null,
+            userId: null,
+            fullName: "N/A",
+            cccdNumber: "N/A",
+            birthDate: "N/A",
+            carType: "auto", // auto | manual
+            registeredLaps: 5,
+            ticketCode: null,
+            queueNumber: null,
+            allocatedCar: "05",
+            completedLaps: 0,
+            isCarRunning: false,
+            simulationTimer: null,
+            simSpeed: 1.0,
+        };
+
+        // Static Steps Content Library
+        const stepsLibrary = {
+            1: {
+                title: "Bước 1: Xác Thực Danh Tính Tại Kiosk",
+                desc: "Đăng ký đầu vào bằng thẻ vật lý hoặc cổng số thông tin trực tuyến để lấy nhân thân.",
+                hardware: [
+                    { name: "Camera quét QR", detail: "Độ phân giải Full HD quét QR động VNeID trong 0.2s" },
+                    { name: "Đầu đọc CCCD NFC", detail: "Tần số 13.56 MHz, kết nối USB đọc chip của Bộ Công An" }
+                ],
+                database: "Tạo hàng đợi phiên tạm, lưu trữ tạm thông tin khách hàng trên Local RAM cache để chuyển tiếp chọn cấu hình.",
+                outputs: ["Họ tên", "Số căn cước", "Ngày sinh nhật"]
+            },
+            2: {
+                title: "Bước 2: Định Hình Cấu Hình Dịch Vụ",
+                desc: "Người lái xe lựa chọn loại phương tiện thích hợp để di chuyển và định lượng số vòng cần trải nghiệm trên sân.",
+                hardware: [
+                    { name: "Màn hình cảm ứng", detail: "Màn IPS 21.5-inch chống nước, bề mặt cường lực chịu va đập" }
+                ],
+                database: "Cập nhật dữ liệu hàng đợi tạm, xác định giá cước dịch vụ (Ví dụ: 50.000 VNĐ / Vòng chạy) gửi lệnh thanh toán.",
+                outputs: ["Cấu hình xe (Số sàn / Số tự động)", "Số lượng vòng chạy yêu cầu (3 / 5 / 10 vòng)"]
+            },
+            3: {
+                title: "Bước 3: Giao Dịch Thu Phí & In Vé QR",
+                desc: "Thanh toán giao dịch bằng tiền mặt tại bàn tiếp đón hoặc sử dụng cơ chế QR dynamic của VietQR qua ngân hàng.",
+                hardware: [
+                    { name: "Máy in nhiệt hóa đơn", detail: "Tốc độ in 200mm/s, khổ giấy in nhiệt K80 chứa mã vạch QR sắc nét" }
+                ],
+                database: "Giao dịch thanh toán thành công chuyển trạng thái hàng đợi tạm sang chính thức, lưu trữ cơ sở dữ liệu vé, in vé chứa QR code duy nhất dạng mã hóa băm.",
+                outputs: ["Mã Vé QR Code mã hóa duy nhất", "Xác nhận báo có từ cổng ngân hàng"]
+            },
+            4: {
+                title: "Bước 4: Thuật Toán Phân Luồng Xếp Hàng",
+                desc: "Tự động phân bố thứ tự khách hàng theo đúng loại phương tiện đã đăng ký.",
+                hardware: [
+                    { name: "Hệ thống quản lý Queue", detail: "Phần mềm kiểm soát phân chia tự động FIFO (Vào trước ra trước) độc lập" }
+                ],
+                database: "Sinh số thứ tự (STT). Phân nhóm hàng đợi: Nhóm A (Xe tự động, đầu số B1) & Nhóm M (Xe số sàn, đầu số B2).",
+                outputs: ["Số thứ tự xếp hàng (Ví dụ: A-023)", "Luồng hàng chờ phân lập"]
+            },
+            5: {
+                title: "Bước 5: Phát Thanh Gọi Lượt Tự Động",
+                desc: "Ghép cặp xe trống trên sân với khách hàng chờ có thứ tự ưu tiên cao nhất, hiển thị và phát thanh tự động.",
+                hardware: [
+                    { name: "Bảng TV Led hiển thị", detail: "Tích hợp giao thức Websocket phản hồi nhanh nhấp nháy chuyển màu" },
+                    { name: "Bộ chuyển đổi âm TTS", detail: "Text-to-speech chuyển đổi chuỗi chữ tự động phát thanh loa sảnh" }
+                ],
+                database: "Xe trên sân phát tín hiệu rảnh (qua cảm biến đếm vòng đủ) -> Hệ thống lấy STT đầu hàng đợi ghép cặp với Xe ID trống.",
+                outputs: ["Phát thanh TTS: 'Mời khách...', cập nhật bảng LED sảnh chờ"]
+            },
+            6: {
+                title: "Bước 6: Check-in Cổng & Tracking UHF",
+                desc: "Xác thực danh tính trước khi bước lên cabin xe, đo lường tự động số vòng chạy và cưỡng chế thu hồi.",
+                hardware: [
+                    { name: "Đầu đọc QR Gate", detail: "Lắp đặt tại Barie kiểm soát lối vào sân để check-in mở cổng tự động" },
+                    { name: "Đầu đọc UHF RFID", detail: "Tần số UHF 860-960MHz khoảng cách đọc xa 6-10 mét đếm vòng tự động" },
+                    { name: "Camera IP Snapshot", detail: "Tự động kích hoạt chụp ảnh đối chiếu biển số khi xe đi qua trạm UHF" }
+                ],
+                database: "Quét QR check-in đúng người/xe -> Mở Barie -> Xe đi qua checkpoint UHF tăng số vòng đếm trong DB -> Đủ vòng -> Gửi tín hiệu điều khiển ngắt xe an toàn.",
+                outputs: ["Số vòng chạy thời gian thực", "Hình ảnh lịch sử chụp trạm", "Tín hiệu đóng/mở Barie"]
+            }
+        };
+
+        // Set Active Step View
+        function setActiveStep(stepNum) {
+            state.currentStep = stepNum;
+
+            // Highlight Step Node in Left Column
+            for (let i = 1; i <= 6; i++) {
+                const node = document.getElementById(`step-node-${i}`);
+                if (i === stepNum) {
+                    node.classList.remove('border-slate-800', 'bg-slate-900', 'hover:border-blue-500/50', 'hover:border-indigo-500/50', 'hover:border-emerald-500/50');
+                    if (stepNum <= 3) {
+                        node.classList.add('border-blue-500', 'bg-blue-950/40', 'glow-blue');
+                    } else if (stepNum <= 5) {
+                        node.classList.add('border-indigo-500', 'bg-indigo-950/40', 'glow-blue');
+                    } else {
+                        node.classList.add('border-emerald-500', 'bg-emerald-950/40', 'glow-emerald');
+                    }
+                } else {
+                    node.classList.add('border-slate-800', 'bg-slate-900');
+                    node.classList.remove('border-blue-500', 'bg-blue-950/40', 'border-indigo-500', 'bg-indigo-950/40', 'border-emerald-500', 'bg-emerald-950/40', 'glow-blue', 'glow-emerald');
+                }
+            }
+
+            // Render Right Detail Panel
+            const info = stepsLibrary[stepNum];
+            const detailPanel = document.getElementById('step-info-panel');
+            
+            let hardwareListHtml = info.hardware.map(hw => `
+                <div class="p-2.5 bg-slate-950 border border-slate-850 rounded-xl">
+                    <span class="text-xs font-bold text-slate-300 block"><i class="fa-solid fa-microchip text-blue-400 mr-1.5"></i>${hw.name}</span>
+                    <p class="text-[10px] text-slate-500 mt-0.5">${hw.detail}</p>
+                </div>
+            `).join('');
+
+            let outputListHtml = info.outputs.map(out => `
+                <li class="flex items-center gap-1.5 text-xs text-slate-300 font-medium">
+                    <i class="fa-solid fa-square-check text-emerald-400"></i> ${out}
+                </li>
+            `).join('');
+
+            detailPanel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold px-2 py-0.5 bg-slate-800 text-slate-400 rounded-md uppercase font-mono border border-slate-700">Giai Đoạn ${stepNum}</span>
+                        <span class="text-[10px] text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-server"></i> API Ready</span>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-extrabold text-white tracking-tight">${info.title}</h2>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${info.desc}</p>
+                    </div>
+
+                    <div class="space-y-2 border-t border-slate-800/80 pt-3">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Yêu cầu phần cứng (Hardware IoT)</span>
+                        <div class="grid grid-cols-1 gap-2">${hardwareListHtml}</div>
+                    </div>
+
+                    <div class="space-y-2 border-t border-slate-800/80 pt-3">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Hành động của Core Backend</span>
+                        <p class="text-xs text-slate-500 leading-relaxed italic bg-slate-950 p-2.5 rounded-lg border border-slate-900">${info.database}</p>
+                    </div>
+
+                    <div class="space-y-2 border-t border-slate-800/80 pt-3">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Kết quả dữ liệu đầu ra (Outputs)</span>
+                        <ul class="space-y-1.5">${outputListHtml}</ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Write Log to terminal
+        function logToTerminal(message, type = 'info') {
+            const feed = document.getElementById('terminal-feed');
+            const timeStr = new Date().toTimeString().split(' ')[0];
+            let colorClass = 'text-slate-400';
+            let prefix = '[LOG]';
+
+            if (type === 'success') {
+                colorClass = 'text-emerald-400 font-semibold';
+                prefix = '[OK ]';
+            } else if (type === 'error') {
+                colorClass = 'text-rose-400 font-semibold';
+                prefix = '[ERR]';
+            } else if (type === 'warn') {
+                colorClass = 'text-yellow-400';
+                prefix = '[WRN]';
+            } else if (type === 'hardware') {
+                colorClass = 'text-blue-400';
+                prefix = '[IOT]';
+            }
+
+            const p = document.createElement('p');
+            p.className = `${colorClass}`;
+            p.innerHTML = `<span class="text-slate-600">${timeStr}</span> <span class="text-slate-500">${prefix}</span>: ${message}`;
+            feed.appendChild(p);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        // Change controls UI based on state
+        function updateControlsUI() {
+            // Laps config styling
+            [3, 5, 10].forEach(lapNum => {
+                const btn = document.getElementById(`ctrl-lap-${lapNum}`);
+                if (state.registeredLaps === lapNum) {
+                    btn.className = "py-1.5 bg-blue-600/20 text-blue-400 border border-blue-500/50 rounded text-xs text-center font-mono font-bold";
+                } else {
+                    btn.className = "py-1.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded text-xs text-center font-mono text-slate-400 transition-colors";
+                }
+            });
+
+            // Car type config styling
+            const autoBtn = document.getElementById('ctrl-car-auto');
+            const manualBtn = document.getElementById('ctrl-car-manual');
+            
+            if (state.carType === 'auto') {
+                autoBtn.className = "p-2 bg-blue-600/20 text-blue-400 border border-blue-500/50 rounded-lg text-xs text-center font-bold transition-all";
+                manualBtn.className = "p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-lg text-xs text-center text-slate-400 transition-all";
+            } else {
+                manualBtn.className = "p-2 bg-blue-600/20 text-blue-400 border border-blue-500/50 rounded-lg text-xs text-center font-bold transition-all";
+                autoBtn.className = "p-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-lg text-xs text-center text-slate-400 transition-all";
+            }
+
+            // Update status text on Pipeline Cards
+            for (let i = 1; i <= 6; i++) {
+                const statTag = document.getElementById(`step-status-${i}`);
+                if (state.currentStep === i) {
+                    statTag.className = "text-[10px] text-blue-400 font-mono font-bold flex items-center gap-1 animate-pulse";
+                    statTag.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping"></span> Đang chạy`;
+                } else if (state.currentStep > i) {
+                    statTag.className = "text-[10px] text-emerald-400 font-mono flex items-center gap-1";
+                    statTag.innerHTML = `<i class="fa-solid fa-circle-check"></i> Hoàn thành`;
+                } else {
+                    statTag.className = "text-[10px] text-slate-500 font-mono flex items-center gap-1";
+                    statTag.innerHTML = `<i class="fa-solid fa-circle text-[4px]"></i> Chờ`;
+                }
+            }
+
+            // HUD update
+            document.getElementById('hud-ticket').innerText = state.ticketCode ? state.ticketCode : 'Chưa có';
+            document.getElementById('hud-config').innerText = `${state.carType === 'auto' ? 'Tự Động' : 'Số Sàn'} - ${state.registeredLaps} Vòng`;
+            document.getElementById('hud-laps').innerText = `${state.completedLaps} / ${state.registeredLaps}`;
+        }
+
+        // Simulate Register at Kiosk
+        function simulateRegister(method) {
+            setActiveStep(1);
+            if (method === 'vneid') {
+                state.fullName = "NGUYỄN VĂN SƠN";
+                state.cccdNumber = "038096009821";
+                state.birthDate = "14/08/1996";
+                logToTerminal("Camera Kiosk đã quét mã QR từ VNeID động.", "hardware");
+                logToTerminal(`Xác định danh tính: ${state.fullName} - CCCD: ${state.cccdNumber}`, "success");
+            } else {
+                state.fullName = "LÊ HOÀNG NAM";
+                state.cccdNumber = "040093004832";
+                state.birthDate = "22/11/1993";
+                logToTerminal("Khách hàng cắm thẻ CCCD gắn chip vật lý vào khe.", "hardware");
+                logToTerminal(`Đọc NFC thành công: ${state.fullName} - Chip mã hóa an toàn.`, "success");
+            }
+            state.userId = "K-" + Math.floor(Math.random() * 90000 + 10000);
+            updateControlsUI();
+        }
+
+        // Configuration Change
+        function changeCarType(type) {
+            state.carType = type;
+            if (state.currentStep < 2) setActiveStep(2);
+            logToTerminal(`Thay đổi cấu hình phương tiện chọn: ${type === 'auto' ? 'Xe số tự động' : 'Xe số sàn'}`, 'info');
+            updateControlsUI();
+        }
+
+        function setLapsConfig(laps) {
+            state.registeredLaps = laps;
+            if (state.currentStep < 2) setActiveStep(2);
+            logToTerminal(`Thiết lập cấu hình số vòng tập chạy: ${laps} vòng`, 'info');
+            updateControlsUI();
+        }
+
+        // Simulation Payment Action
+        function triggerPayment() {
+            if (!state.userId) {
+                logToTerminal("Lỗi: Quý khách chưa khai báo định danh ở Bước 1!", "error");
+                setActiveStep(1);
+                return;
+            }
+            setActiveStep(3);
+            logToTerminal("Đang tạo mã VietQR động chứa số tiền thanh toán...", "info");
+            
+            setTimeout(() => {
+                state.ticketCode = "TKT-" + Math.floor(Math.random() * 900000 + 100000);
+                logToTerminal("Nhận Webhook ngân hàng: Giao dịch khớp hóa đơn thành công!", "success");
+                logToTerminal(`Kích hoạt máy in hóa đơn Kiosk: In vé QR code mã [${state.ticketCode}] thành công.`, "hardware");
+                
+                // Advance automatically to Step 4: Queue Allocation
+                setTimeout(() => {
+                    setActiveStep(4);
+                    const qPrefix = state.carType === 'auto' ? 'B1' : 'B2';
+                    state.queueNumber = `${qPrefix}-${Math.floor(Math.random() * 90 + 10)}`;
+                    logToTerminal(`Cơ sở dữ liệu xếp hàng đã phân bố Số Thứ Tự: [${state.queueNumber}]`, "success");
+                    logToTerminal(`Chuyển thông tin [${state.queueNumber}] vào hàng đợi FIFO luồng xe ${state.carType === 'auto' ? 'Tự Động' : 'Số Sàn'}.`, "info");
+                    
+                    // Advance to Step 5: TTS Announcement
+                    setTimeout(() => {
+                        setActiveStep(5);
+                        logToTerminal(`Hệ thống sảnh chờ đồng bộ: TV sảnh nhấp nháy gọi lượt [${state.queueNumber}]`, "hardware");
+                        logToTerminal(`Khởi phát loa TTS sảnh: 'Mời khách có số thứ tự ${state.queueNumber} di chuyển ra Xe Số 05 để bắt đầu chạy'`, "success");
+                        updateControlsUI();
+                    }, 2000);
+
+                }, 2000);
+
+            }, 1500);
+        }
+
+        // Simulation Step 6: Trigger Checkin barrier
+        function triggerCheckIn() {
+            if (!state.ticketCode) {
+                logToTerminal("Lỗi: Bạn chưa mua vé và có mã QR code!", "error");
+                return;
+            }
+            setActiveStep(6);
+            logToTerminal(`Khách quét vé QR [${state.ticketCode}] tại cổng Barie kiểm soát vào sân.`, "hardware");
+            
+            logToTerminal(`Kiểm tra chéo: Khớp lệnh Ticket [${state.ticketCode}] -> STT gọi lượt [${state.queueNumber}] -> Đúng cấu hình xe và khách hàng.`, "info");
+            
+            // Open barrier line in SVG (rotates open)
+            document.getElementById('barrier-line').setAttribute('transform', 'rotate(-90)');
+            logToTerminal("Xác thực đúng luồng: Còi cổng kêu bíp. Barie tự động nâng thanh chắn.", "success");
+            
+            setTimeout(() => {
+                // Close barrier after entering
+                document.getElementById('barrier-line').setAttribute('transform', 'rotate(0)');
+                logToTerminal("Xe đã di chuyển qua an toàn. Barie tự động hạ để chắn xe sau.", "hardware");
+                startDrivingTracking();
+            }, 3000);
+        }
+
+        // Start UHF Tracking loop along the SVG path
+        function startDrivingTracking() {
+            if (state.isCarRunning) return;
+            state.isCarRunning = true;
+            state.completedLaps = 0;
+            updateControlsUI();
+
+            logToTerminal("Bắt đầu hành trình. Động cơ cabin xe được cấp điện điều khiển mở khóa.", "success");
+            logToTerminal("Xe bắt đầu lăn bánh di chuyển trên sa bàn tập...", "info");
+
+            const carEl = document.getElementById('simulated-car');
+            carEl.style.animationPlayState = 'running';
+
+            // We listen to animation cycles in SVG to represent laps completed
+            let prevLapTime = Date.now();
+            let isUHFActive = false;
+
+            state.simulationTimer = setInterval(() => {
+                if (!state.isCarRunning) return;
+
+                // Checking the computed position to trigger UHF beam and Flash effect
+                // Since css animation loops every 6 seconds, the car passes the UHF antenna at around 25% of the loop.
+                const totalSeconds = (Date.now() - prevLapTime) / 1000;
+                const progressInLap = (totalSeconds % 6) / 6;
+
+                // Trạm UHF đặt ở khoảng 20% - 30% chặng đường
+                if (progressInLap >= 0.20 && progressInLap <= 0.30) {
+                    if (!isUHFActive) {
+                        isUHFActive = true;
+                        triggerUHFTrigger();
+                    }
+                } else {
+                    isUHFActive = false;
+                }
+
+            }, 100);
+        }
+
+        // Trigger UHF detection at the Checkpoint
+        function triggerUHFTrigger() {
+            // Flash UHF antenna visual
+            const uhfBox = document.getElementById('uhf-reader-box');
+            const uhfBeam = document.getElementById('uhf-beam');
+            const camFlash = document.getElementById('cam-flash');
+
+            uhfBox.setAttribute('fill', '#10b981');
+            uhfBeam.classList.remove('hidden');
+            camFlash.classList.remove('hidden');
+
+            state.completedLaps++;
+            logToTerminal(`[Checkpoint 1] Thẻ UHF dán kính chắn gió phản hồi mã định danh HEX-RFID-991A.`, "hardware");
+            logToTerminal(`Camera IP chụp hình ảnh đối chứng đầu xe lưu CSDL đám mây. Chụp ảnh: OK`, "success");
+            logToTerminal(`Đạt điều kiện: Đếm vòng tăng tự động: [${state.completedLaps} / ${state.registeredLaps}] vòng.`, "info");
+            updateControlsUI();
+
+            // Clear visual pulse effect after 1s
+            setTimeout(() => {
+                uhfBox.setAttribute('fill', '#334155');
+                uhfBeam.classList.add('hidden');
+                camFlash.classList.add('hidden');
+            }, 1000);
+
+            // Check if limit reached
+            if (state.completedLaps >= state.registeredLaps) {
+                stopDrivingTracking(true);
+            }
+        }
+
+        // Stop the car
+        function stopDrivingTracking(isFinishedSuccessfully = false) {
+            state.isCarRunning = false;
+            clearInterval(state.simulationTimer);
+            const carEl = document.getElementById('simulated-car');
+            carEl.style.animationPlayState = 'paused';
+
+            if (isFinishedSuccessfully) {
+                logToTerminal(`Hệ thống xác định: Hoàn thành đủ ${state.registeredLaps}/${state.registeredLaps} vòng đăng ký.`, "success");
+                logToTerminal("Kích hoạt rơ-le ngắt nguồn động cơ an toàn để hoàn trả xe.", "hardware");
+                logToTerminal("Dịch vụ kết thúc. Trạng thái hóa đơn chuyển đổi lưu trữ lịch sử: ĐÃ ĐÓNG PHIÊN.", "success");
+                
+                // Highlight completed status in the HUD
+                document.getElementById('hud-laps').className = "text-blue-400 font-extrabold animate-bounce";
+                setTimeout(() => {
+                    document.getElementById('hud-laps').className = "text-emerald-400";
+                }, 3000);
+            } else {
+                logToTerminal("Dừng xe đột ngột từ bảng điều khiển hoặc lỗi phiên tập.", "error");
+            }
+            updateControlsUI();
+        }
+
+        // Automatic full demo run
+        function startAutoSimulation() {
+            logToTerminal("Khởi chạy Tiến Trình Chạy Thử Nghiệm Tự Động Toàn Hệ Thống...", "info");
+            
+            // 1. Register VNeID
+            setTimeout(() => {
+                simulateRegister('vneid');
+                
+                // 2. Select Auto 3 Laps (Quick run)
+                setTimeout(() => {
+                    changeCarType('auto');
+                    setLapsConfig(3);
+                    
+                    // 3. Payment & printed
+                    setTimeout(() => {
+                        triggerPayment();
+                        
+                        // 4. Gate Check-in
+                        setTimeout(() => {
+                            triggerCheckIn();
+                        }, 8000); // Wait for the payment workflow & TTS announcements to run through
+
+                    }, 2000);
+
+                }, 2500);
+
+            }, 1500);
+        }
+
+        // Initialize active Step 1 on load
+        window.onload = function() {
+            setActiveStep(1);
+            logToTerminal("Chào mừng bạn! Vui lòng chọn các Bước ở bảng điều khiển trái hoặc nhấn nút 'Chạy Thử Nghiệm Toàn Quy Trình' để kích hoạt sa bàn.", "info");
+        };
+
+    </script>
+</body>
+</html>
